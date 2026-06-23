@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alba the Great</title>
+  <style>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+body {
+  --measured-header-height: 84px;
+
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #f5f5f5;
+}
+
+.site-wrapper {
+  overflow-y: auto;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: calc(var(--measured-header-height) + 1em);
+  padding-top: var(--measured-header-height, 84px);
+}
+
+header {
+  position: fixed;
+  top: 0;
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 1px solid #333;
+  padding: 1em 2em;
+  text-align: center;
+  line-height: 1.2;
+  background: #191919cc;
+  backdrop-filter: blur(1.5em);
+
+  h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    gap: 1em;
+  }
+}
+
+header a {
+  color: #9ec8ff;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 0;
+}
+
+figure {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+figure img {
+  scroll-snap-align: start;
+  display: block;
+  max-width: calc(100dvw - 2rem - var(--measured-header-height));
+  max-height: calc(100dvh - 2rem - var(--measured-header-height));
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+  </style>
+</head>
+<body>
+  <div class="site-wrapper">
+    <header>
+      <h1>Alba the Great</h1>
+      <ul>
+        <li>
+          <a href="mailto:wesruv+test@gmail.com">wesruv+test@gmail.com</a>
+        </li>
+      </ul>
+    </header>
+    <main>
+      <figure>
+        <img src="images/gary-buddy-deux.jpg" alt="Gary Buddy Deux" />
+      </figure>
+      <figure>
+        <img src="images/gray-buddy.jpg" alt="Gray Buddy" />
+      </figure>
+      <figure>
+        <img src="images/naner.jpg" alt="Naner" />
+      </figure>
+      <figure>
+        <img src="images/orange-buddy.jpg" alt="Orange Buddy" />
+      </figure>
+      <figure>
+        <img src="images/the-gray-stare.jpg" alt="The Gray Stare" />
+      </figure>
+    </main>
+  </div>
+</body>
+</html>
